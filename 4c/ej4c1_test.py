@@ -22,24 +22,29 @@ Ejemplo:
 import pytest
 from ej4c1 import calculate_rectangle_area
 
-def test_calculate_rectangle_area(): 
-    # Prueba con valores enteros positivos para ancho y alto.   
-    # Write here your code
 
-    # Change the following line
-    assert False
-    
+def test_calculate_rectangle_area():
+    # Prueba con valores enteros positivos para ancho y alto.
+    assert calculate_rectangle_area(5, 10) == 50
+    assert calculate_rectangle_area(4, 4) == 16
+    assert calculate_rectangle_area(1, 1) == 1
+
+
 def test_value_error_calculate_rectangle_area():
     # Prueba con ancho/alto negativo.
-    # Write here your code
-    
-    # Change the following line
-    assert False
-    
+    with pytest.raises(ValueError):
+        calculate_rectangle_area(-1, 5)
+    with pytest.raises(ValueError):
+        calculate_rectangle_area(5, -1)
+    with pytest.raises(ValueError):
+        calculate_rectangle_area(-2, -3)
+
 
 def test_type_error_calculate_rectangle_area():
     # Prueba con ancho/alto no numérico.
-    # Write here your code
-    
-    # Change the following line
-    assert False
+    with pytest.raises(TypeError):
+        calculate_rectangle_area("5", 10)
+    with pytest.raises(TypeError):
+        calculate_rectangle_area(5, "10")
+    with pytest.raises(TypeError):
+        calculate_rectangle_area(None, [1])
